@@ -63,4 +63,15 @@ public class LogParser {
            default -> "UNKNOWN";
        };
     }
+
+    public static List<SecurityEvent> parseLogs(List<String> logs){
+        List<SecurityEvent> logEvents = new ArrayList<>();
+        for (String log : logs) {
+            SecurityEvent event = parseLine(log);
+            if (event != null) {
+                logEvents.add(event);
+            }
+        }
+       return logEvents;
+    }
 }

@@ -1,0 +1,4 @@
+/home/ahmed/IdeaProjects/Security Investigation Platform/src/main/java/com/ahmed/securityplatform/SecurityInvestigationPlatformApplication.java
+/home/ahmed/IdeaProjects/Security Investigation Platform/src/main/java/com/ahmed/securityplatform/model/SecurityEvent.java
+/home/ahmed/IdeaProjects/Security Investigation Platform/src/main/java/com/ahmed/securityplatform/parser/LogParser.java
+/home/ahmed/IdeaProjects/Security Investigation Platform/src/main/java/com/ahmed/securityplatform/reader/LogReader.java

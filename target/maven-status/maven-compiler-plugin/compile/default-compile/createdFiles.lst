@@ -1,0 +1,4 @@
+com/ahmed/securityplatform/reader/LogReader.class
+com/ahmed/securityplatform/parser/LogParser.class
+com/ahmed/securityplatform/SecurityInvestigationPlatformApplication.class
+com/ahmed/securityplatform/model/SecurityEvent.class
