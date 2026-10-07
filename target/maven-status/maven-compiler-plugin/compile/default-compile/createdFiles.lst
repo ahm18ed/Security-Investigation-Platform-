@@ -1,3 +1,4 @@
+com/ahmed/securityplatform/analyzer/EventAnalyzer.class
 com/ahmed/securityplatform/reader/LogReader.class
 com/ahmed/securityplatform/parser/LogParser.class
 com/ahmed/securityplatform/SecurityInvestigationPlatformApplication.class

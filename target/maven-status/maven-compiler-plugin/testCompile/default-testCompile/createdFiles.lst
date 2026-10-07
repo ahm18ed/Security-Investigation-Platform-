@@ -1,2 +1,3 @@
 com/ahmed/securityplatform/parser/LogParserTest.class
+com/ahmed/securityplatform/analyzer/EventAnalyzerTest.class
 com/ahmed/securityplatform/SecurityInvestigationPlatformApplicationTests.class

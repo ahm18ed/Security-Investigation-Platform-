@@ -1,2 +1,3 @@
 /home/ahmed/IdeaProjects/Security Investigation Platform/src/test/java/com/ahmed/securityplatform/SecurityInvestigationPlatformApplicationTests.java
+/home/ahmed/IdeaProjects/Security Investigation Platform/src/test/java/com/ahmed/securityplatform/analyzer/EventAnalyzerTest.java
 /home/ahmed/IdeaProjects/Security Investigation Platform/src/test/java/com/ahmed/securityplatform/parser/LogParserTest.java
