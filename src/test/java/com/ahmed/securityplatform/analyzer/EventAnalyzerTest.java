@@ -138,4 +138,33 @@ public class EventAnalyzerTest {
         assertTrue(ips.contains("192.168.1.50"));
         assertTrue(ips.contains("192.168.1.72"));
     }
+
+    @Test
+    void shouldReturnFailedEventsByIp() {
+        EventAnalyzer eventAnalyzer = new EventAnalyzer();
+        List<String> logs = new ArrayList<>();
+        logs.add("2026-10-02 10:01:22 | 192.168.1.50 | SSH | LOGIN_FAILED | admin");
+        logs.add("2026-10-02 10:02:05 | 192.168.1.50 | SSH | LOGIN_FAILED | admin");
+        logs.add("2026-10-02 10:05:40 | 192.168.1.72 | HTTP | LOGIN_SUCCESS | user123");
+        List<SecurityEvent> events = LogParser.parseLogs(logs);
+        Map<String, Integer> result = eventAnalyzer.countFailedEventsByIp(events);
+
+        assertEquals(1, result.size());
+        assertEquals(2, result.get("192.168.1.50"));
+        assertNull(result.get("192.168.1.72"));
+    }
+
+    @Test
+    void shouldReturnTheMostActiveIp() {
+        EventAnalyzer eventAnalyzer = new EventAnalyzer();
+        List<String> logs = new ArrayList<>();
+        logs.add("2026-10-02 10:01:22 | 192.168.1.50 | SSH | LOGIN_FAILED | admin");
+        logs.add("2026-10-02 10:02:05 | 192.168.1.50 | SSH | LOGIN_FAILED | admin");
+        logs.add("2026-10-02 10:05:40 | 192.168.1.72 | HTTP | LOGIN_SUCCESS | user123");
+
+        List<SecurityEvent> events = LogParser.parseLogs(logs);
+        String result = eventAnalyzer.getMostActiveIp(events);
+
+        assertEquals("192.168.1.50", result);
+    }
 }

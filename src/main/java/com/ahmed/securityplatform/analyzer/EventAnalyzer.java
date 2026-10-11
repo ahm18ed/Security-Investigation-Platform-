@@ -132,4 +132,40 @@ public class EventAnalyzer {
         }
         return uniqueIps;
     }
+
+    public Map<String, Integer> countFailedEventsByIp(List<SecurityEvent> events) {
+        if (events == null || events.isEmpty()){
+            return Collections.emptyMap();
+        }
+        Map<String, Integer> failedEventsByIp = new HashMap<>();
+        for (SecurityEvent event : events){
+            if (event == null || event.getSourceIp() == null) {
+                continue;
+            }
+
+            if ("FAILURE".equals(event.getResult())) {
+                String ip = event.getSourceIp();
+                failedEventsByIp.put(ip, failedEventsByIp.getOrDefault(ip, 0) + 1);
+            }
+        }
+        return failedEventsByIp;
+    }
+
+    public String getMostActiveIp (List<SecurityEvent> events) {
+        if (events == null || events.isEmpty()) {
+            return null;
+        }
+
+        Map<String, Integer> eventCounts = countEventsByIp(events);
+
+        int max = Integer.MIN_VALUE;
+        String mostActiveIp = null;
+        for (String ip : eventCounts.keySet()) {
+            if ( eventCounts.get(ip) > max) {
+                max = eventCounts.get(ip);
+                mostActiveIp = ip;
+            }
+        }
+        return mostActiveIp;
+    }
 }

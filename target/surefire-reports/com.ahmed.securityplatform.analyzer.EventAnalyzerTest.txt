@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.ahmed.securityplatform.analyzer.EventAnalyzerTest
 -------------------------------------------------------------------------------
-Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.067 s -- in com.ahmed.securityplatform.analyzer.EventAnalyzerTest
+Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.040 s -- in com.ahmed.securityplatform.analyzer.EventAnalyzerTest
