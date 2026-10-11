@@ -59,4 +59,20 @@ public class LogParserTest {
         List<SecurityEvent> events = LogParser.parseLogs(logs);
         assertEquals(2, events.size());
     }
+
+    @Test
+    void shouldReturnNullForForEmptyLog() {
+        String log = "";
+        SecurityEvent result = LogParser.parseLine(log);
+
+        assertNull(result);
+    }
+
+    @Test
+    void shouldReturnNullForNullLog() {
+        String log = null;
+        SecurityEvent result = LogParser.parseLine(log);
+
+        assertNull(result);
+    }
 }

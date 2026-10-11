@@ -20,22 +20,22 @@ public class LogReaderTest {
         String path = "data/logs/authenticationmissing.log";
         LogReader reader = new LogReader();
 
-        IOException thrown = assertThrows(IOException.class, () -> {
+        IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class, () -> {
             reader.readLogs(path);
         });
 
-        assertEquals("The file dose not exist: data/logs/authenticationmissing.log", thrown.getMessage());
+        assertEquals("The file dose not exist: " + path, thrown.getMessage());
     }
     @Test
     void shouldHandleEmptyFile() throws IOException {
         String path = "data/logs/empty.log";
         LogReader reader = new LogReader();
 
-        IOException thrown = assertThrows(IOException.class, () -> {
+        IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class, () -> {
             reader.readLogs(path);
         });
 
-        assertEquals("Log file is empty: data/logs/empty.log", thrown.getMessage());
+        assertEquals("Log file is empty: " + path, thrown.getMessage());
     }
 
 }
