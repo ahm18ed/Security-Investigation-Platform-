@@ -1,4 +1,5 @@
 com\ahmed\securityplatform\analyzer\SecurityLogAnalyzer.class
+com\ahmed\securityplatform\detection\DetectionEngine.class
 com\ahmed\securityplatform\SecurityInvestigationPlatformApplication.class
 com\ahmed\securityplatform\parser\LogParser.class
 com\ahmed\securityplatform\reader\LogReader.class
